@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Academia Artística Ámbar | Inicio</title>
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L596L7HJM2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-L596L7HJM2');
+</script>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --gold: #D4AF37;
+      --gold-light: #E5C158;
+      --gold-dark: #B8941F;
+      --black: #0a0a0a;
+      --dark-gray: #1a1a1a;
+      --text-dark: #2d2d2d;
+      --text-light: #666;
+      --white: #ffffff;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: var(--white);
+      color: var(--text-dark);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: "Playfair Display", serif;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    /* ============================================
+       NAVIGATION
+    ============================================ */
+    .nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 60px;
+      background: rgba(10, 10, 10, 0.98);
+      backdrop-filter: blur(20px);
+      z-index: 999;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+      transition: all 0.4s ease;
+    }
+
+    .nav-left, .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      flex: 1;
+    }
+
+    .nav-left i {
+      color: var(--gold);
+      font-size: 20px;
+    }
+
+    .nav-phone, .nav-hours {
+      color: var(--gold);
+      font-size: 13px;
+      line-height: 1.4;
+      font-weight: 400;
+    }
+
+    .nav-center {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+    }
+
+    .nav-logo {
+      height: 70px;
+      filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.5));
+      transition: all 0.4s ease;
+    }
+
+    .nav-logo:hover {
+      filter: drop-shadow(0 0 12px rgba(212, 175, 55, 0.8));
+      transform: scale(1.05);
+    }
+
+    .nav-right {
+      justify-content: flex-end;
+    }
+
+    .address-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--gold);
+      text-decoration: none;
+      font-size: 12px;
+      line-height: 1.5;
+      transition: all 0.3s ease;
+    }
+
+    .address-link i {
+      font-size: 16px;
+    }
+
+    .address-link:hover {
+      color: var(--gold-light);
+      transform: translateX(-3px);
+    }
+
+    .main-nav {
+      margin-top: 100px;
+      display: flex;
+      justify-content: center;
+      gap: 50px;
+      background: var(--dark-gray);
+      padding: 25px 0;
+      position: sticky;
+      top: 100px;
+      z-index: 900;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+    }
+
+    .main-nav a {
+      text-decoration: none;
+      color: var(--white);
+      font-weight: 500;
+      font-size: 15px;
+      padding: 10px 20px;
+      transition: all 0.3s ease;
+      border-radius: 5px;
+      position: relative;
+      letter-spacing: 0.5px;
+    }
+
+    .main-nav a::after {
+      content: '';
+      position: absolute;
+      bottom: 5px;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background: var(--gold);
+      transition: all 0.3s ease;
+      transform: translateX(-50%);
+    }
+
+    .main-nav a:hover::after,
+    .main-nav a.active::after {
+      width: 70%;
+    }
+
+    .main-nav a:hover,
+    .main-nav a.active {
+      color: var(--gold);
+      background: rgba(212, 175, 55, 0.1);
+    }
+
+    /* ============================================
+       HERO SECTION
+    ============================================ */
+    .hero {
+      height: 250vh;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-slideshow {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+
+    .hero-slide {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      transition: opacity 2s ease-in-out;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .hero-slide.active {
+      opacity: 1;
+    }
+
+    /* HERO IMAGES - Tus fotos reales */
+    .hero-slide:nth-child(1) {
+      background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)), 
+        url(AAAImages/socias4.jpg);
+    }
+
+    .hero-slide:nth-child(2) {
+      background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)), 
+        url(AAAImages/socias3.jpg);
+    }
+
+    .hero-slide:nth-child(3) {
+      background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)), 
+        url(AAAImages/socias2.jpg);
+    }
+
+    .hero-overlay {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at center, transparent 0%, rgba(0,0,0,0.3) 100%);
+      z-index: 2;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+      color: var(--white);
+      max-width: 900px;
+      padding: 0 20px;
+      opacity: 0;
+      animation: fadeInUp 1s ease forwards 0.3s;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(212, 175, 55, 0.15);
+      color: var(--gold);
+      padding: 10px 25px;
+      border-radius: 30px;
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 25px;
+      border: 2px solid var(--gold);
+      letter-spacing: 2px;
+      backdrop-filter: blur(10px);
+      text-transform: uppercase;
+    }
+
+    .hero-title {
+      font-size: 5rem;
+      letter-spacing: 3px;
+      margin-bottom: 20px;
+      text-shadow: 0 4px 30px rgba(0,0,0,0.7);
+      font-weight: 800;
+    }
+
+    .hero-subtitle {
+      font-size: 1.5rem;
+      color: var(--gold-light);
+      margin-bottom: 40px;
+      font-weight: 300;
+      letter-spacing: 2px;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 18px 40px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      border-radius: 50px;
+      transition: all 0.4s ease;
+      letter-spacing: 1px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      text-transform: uppercase;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.2);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+
+    .btn:hover::before {
+      width: 300px;
+      height: 300px;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--black);
+      border-color: var(--gold);
+      box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
+    }
+
+    .btn-primary:hover {
+      background: var(--gold-light);
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px rgba(212, 175, 55, 0.6);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--white);
+      border-color: var(--white);
+      backdrop-filter: blur(10px);
+    }
+
+    .btn-secondary:hover {
+      background: var(--white);
+      color: var(--black);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(255,255,255,0.3);
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      animation: bounce 2s infinite;
+      cursor: pointer;
+    }
+
+    .scroll-indicator i {
+      color: var(--gold);
+      font-size: 30px;
+      filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.8));
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(-10px); }
+    }
+
+    /* ============================================
+       SECTION STYLES
+    ============================================ */
+    .section-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-badge {
+      display: inline-block;
+      background: rgba(212, 175, 55, 0.1);
+      color: var(--gold);
+      padding: 8px 20px;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 15px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+    }
+
+    .section-title {
+      font-size: 3rem;
+      color: var(--text-dark);
+      margin-bottom: 15px;
+    }
+
+    .section-description {
+      font-size: 1.1rem;
+      color: var(--text-light);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* ============================================
+       FEATURES SECTION
+    ============================================ */
+    .features {
+      padding: 120px 5%;
+      background: linear-gradient(180deg, #ffffff 0%, #f8f8f8 100%);
+      position: relative;
+    }
+
+    .features::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 200px;
+      background: linear-gradient(180deg, rgba(212,175,55,0.05) 0%, transparent 100%);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 40px;
+      max-width: 1400px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .feature-card {
+      background: var(--white);
+      padding: 0;
+      border-radius: 20px;
+      box-shadow: 0 15px 50px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      transition: all 0.5s ease;
+      border: 1px solid rgba(212, 175, 55, 0.1);
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(50px);
+    }
+
+    .feature-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .feature-image {
+      width: 100%;
+      height: 250px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .feature-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+      filter: grayscale(20%);
+    }
+
+    .feature-card:hover .feature-image img {
+      transform: scale(1.1);
+      filter: grayscale(0%);
+    }
+
+    .feature-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(180deg, transparent 0%, rgba(212,175,55,0.8) 100%);
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+
+    .feature-card:hover .feature-overlay {
+      opacity: 1;
+    }
+
+    .feature-content {
+      padding: 40px 30px;
+    }
+
+    .feature-icon {
+      width: 70px;
+      height: 70px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: -35px auto 20px;
+      transition: all 0.5s ease;
+      box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+      position: relative;
+      z-index: 2;
+    }
+
+    .feature-card:hover .feature-icon {
+      transform: rotate(360deg) scale(1.1);
+      box-shadow: 0 15px 40px rgba(212, 175, 55, 0.5);
+    }
+
+    .feature-icon i {
+      font-size: 30px;
+      color: var(--white);
+    }
+
+    .feature-card h3 {
+      font-size: 1.8rem;
+      margin-bottom: 15px;
+      color: var(--text-dark);
+    }
+
+    .feature-card p {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: var(--text-light);
+      margin-bottom: 25px;
+    }
+
+    .feature-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      font-size: 14px;
+      letter-spacing: 1px;
+    }
+
+    .feature-link:hover {
+      gap: 12px;
+      color: var(--gold-dark);
+    }
+
+    /* ============================================
+       GALLERY SECTION
+    ============================================ */
+    .gallery-section {
+      padding: 100px 5%;
+      background: var(--black);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .gallery-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(circle at 20% 50%, rgba(212,175,55,0.1) 0%, transparent 50%),
+                  radial-gradient(circle at 80% 50%, rgba(229,193,88,0.1) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .gallery-section .section-title,
+    .gallery-section .section-description {
+      color: var(--white);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      max-width: 1400px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .gallery-item {
+      position: relative;
+      height: 400px;
+      overflow: hidden;
+      border-radius: 15px;
+      cursor: pointer;
+      opacity: 0;
+      transform: scale(0.9);
+      transition: all 0.5s ease;
+    }
+
+    .gallery-item.visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+      filter: grayscale(30%) brightness(0.9);
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.15);
+      filter: grayscale(0%) brightness(1);
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(180deg, transparent 0%, rgba(212,175,55,0.95) 100%);
+      display: flex;
+      align-items: flex-end;
+      padding: 30px;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .gallery-item:hover .gallery-overlay {
+      opacity: 1;
+    }
+
+    .gallery-text h3 {
+      color: var(--white);
+      font-size: 1.5rem;
+      margin-bottom: 5px;
+    }
+
+    .gallery-text p {
+      color: rgba(255,255,255,0.9);
+      font-size: 0.95rem;
+    }
+
+    /* ============================================
+       STATS SECTION
+    ============================================ */
+    .stats-section {
+      padding: 100px 5%;
+      background: linear-gradient(135deg, var(--dark-gray) 0%, var(--black) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stats-section::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -10%;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(212,175,55,0.15) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 60px;
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .stat-item {
+      text-align: center;
+      color: var(--white);
+      opacity: 0;
+      transform: translateY(30px);
+      position: relative;
+    }
+
+    .stat-item::after {
+      content: '';
+      position: absolute;
+      bottom: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 50px;
+      height: 3px;
+      background: var(--gold);
+    }
+
+    .stat-item.visible {
+      animation: fadeInUp 0.8s ease forwards;
+    }
+
+    .stat-number {
+      font-size: 4.5rem;
+      font-weight: 800;
+      color: var(--gold);
+      font-family: "Playfair Display", serif;
+      margin-bottom: 10px;
+      text-shadow: 0 0 30px rgba(212,175,55,0.5);
+    }
+
+    .stat-label {
+      font-size: 1.1rem;
+      color: rgba(255, 255, 255, 0.9);
+      font-weight: 300;
+      letter-spacing: 1px;
+    }
+
+    /* ============================================
+       CTA SECTION
+    ============================================ */
+    .cta-section {
+      padding: 120px 5%;
+      background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold) 50%, var(--gold-light) 100%);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 400"><path d="M0,100 Q480,200 960,100 T1920,100 L1920,400 L0,400 Z" fill="rgba(255,255,255,0.05)"/></svg>') no-repeat bottom;
+      background-size: cover;
+    }
+
+    .cta-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-content h2 {
+      font-size: 3.5rem;
+      color: var(--white);
+      margin-bottom: 20px;
+      text-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    }
+
+    .cta-content p {
+      font-size: 1.3rem;
+      color: rgba(255, 255, 255, 0.95);
+      margin-bottom: 50px;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .btn-large {
+      padding: 20px 50px;
+      font-size: 16px;
+    }
+
+    .cta-content .btn-large {
+      background: var(--white);
+      color: var(--gold-dark);
+      border-color: var(--white);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    }
+
+    .cta-content .btn-large:hover {
+      background: var(--black);
+      color: var(--gold);
+      transform: translateY(-5px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    }
+
+    /* ============================================
+       MAP SECTION
+    ============================================ */
+    .map-section {
+      padding: 100px 5%;
+      background: var(--dark-gray);
+    }
+
+    .map-header {
+      text-align: center;
+      color: var(--white);
+      margin-bottom: 50px;
+    }
+
+    .map-header h2 {
+      font-size: 3rem;
+      margin-bottom: 15px;
+      color: var(--gold);
+    }
+
+    .map-header p {
+      font-size: 1.2rem;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .map-section iframe {
+      border-radius: 20px;
+      border: 3px solid var(--gold);
+      box-shadow: 0 20px 60px rgba(212, 175, 55, 0.3);
+      width: 100%;
+      max-width: 1400px;
+      margin: 0 auto;
+      display: block;
+    }
+
+    /* ============================================
+       FOOTER
+    ============================================ */
+    .footer {
+      background: var(--black);
+      color: var(--white);
+      padding: 80px 5% 30px;
+      position: relative;
+    }
+
+    .footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, var(--gold) 50%, transparent 100%);
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 50px;
+      max-width: 1400px;
+      margin: 0 auto 50px;
+    }
+
+    .footer-column h3 {
+      color: var(--gold);
+      font-size: 1.4rem;
+      margin-bottom: 25px;
+      position: relative;
+      padding-bottom: 15px;
+    }
+
+    .footer-column h3::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 50px;
+      height: 2px;
+      background: var(--gold);
+    }
+
+    .footer-logo {
+      height: 90px;
+      filter: drop-shadow(0 0 15px rgba(212, 175, 55, 0.5));
+      margin-bottom: 20px;
+    }
+
+    .footer-tagline {
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 25px;
+      font-size: 0.95rem;
+      font-style: italic;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 15px;
+    }
+
+    .footer-social a {
+      width: 45px;
+      height: 45px;
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-size: 20px;
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+
+    .footer-social a:hover {
+      background: var(--gold);
+      color: var(--black);
+      transform: translateY(-5px) rotate(360deg);
+      box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
+    }
+
+    .footer-links {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 12px;
+    }
+
+    .footer-links a {
+      color: rgba(255, 255, 255, 0.7);
+      text-decoration: none;
+      transition: all 0.3s ease;
+      display: inline-block;
+    }
+
+    .footer-links a:hover {
+      color: var(--gold);
+      transform: translateX(5px);
+    }
+
+    .footer-contact p {
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-contact i {
+      color: var(--gold);
+      width: 20px;
+    }
+
+    .footer-address {
+      color: rgba(255, 255, 255, 0.7);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      line-height: 1.6;
+    }
+
+    .footer-address i {
+      color: var(--gold);
+      margin-top: 3px;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 30px;
+      border-top: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    .footer-bottom p {
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 0.9rem;
+    }
+
+    /* ============================================
+       RESPONSIVE DESIGN
+    ============================================ */
+    @media (max-width: 768px) {
+      .nav {
+        flex-direction: column;
+        padding: 15px 20px;
+        gap: 15px;
+      }
+
+      .nav-left, .nav-right {
+        justify-content: center;
+        text-align: center;
+      }
+
+      .main-nav {
+        margin-top: 220px;
+        gap: 15px;
+        flex-wrap: wrap;
+        padding: 20px 10px;
+      }
+
+      .hero-title {
+        font-size: 2.5rem;
+      }
+
+      .hero-subtitle {
+        font-size: 1.2rem;
+      }
+
+      .section-title {
+        font-size: 2rem;
+      }
+
+      .stat-number {
+        font-size: 3rem;
+      }
+
+      .cta-content h2 {
+        font-size: 2rem;
+      }
+
+      .features-grid,
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-item {
+        height: 300px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER + NAVIGATION -->
+  <header class="nav">
+    <div class="nav-left">
+      <i class="fa-solid fa-phone-volume"></i>
+      <div>
+        <p class="nav-phone">+57 316 206 7308</p>
+        <p class="nav-hours">12 PM – 5 PM</p>
+      </div>
+    </div>
+    <div class="nav-center">
+      <a href="#hero">
+        <svg class="nav-logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="50" r="45" fill="#D4AF37" opacity="0.2"/>
+          <text x="50" y="65" text-anchor="middle" font-family="Playfair Display" font-size="40" font-weight="bold" fill="#D4AF37">Á</text>
+        </svg>
+      </a>
+    </div>
+    <div class="nav-right">
+      <a href="#contact" class="address-link">
+        <i class="fa-solid fa-location-dot"></i>
+        <span>Av. Simón Bolívar, Calle 6 #51‑29<br />Buenaventura, Valle del Cauca</span>
+      </a>
+    </div>
+  </header>
+
+  <nav class="main-nav">
+    <a class="active" href="#hero">Inicio</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#galeria">Galería</a>
+    <a href="#stats">Nosotros</a>
+    <a href="#contact">Contacto</a>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero" id="hero">
+    <div class="hero-slideshow">
+      <div class="hero-slide active"></div>
+      <div class="hero-slide"></div>
+      <div class="hero-slide"></div>
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-badge">Academia & Agencia</div>
+      <h1 class="hero-title">Academia Artística Ámbar</h1>
+      <p class="hero-subtitle">Formando Talento. Proyectando Estrellas.</p>
+      <div class="hero-buttons">
+        <a href="#servicios" class="btn btn-primary">Nuestros Servicios</a>
+        <a href="#contact" class="btn btn-secondary">Contáctanos</a>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <i class="fa-solid fa-chevron-down"></i>
+    </div>
+  </section>
+
+  <!-- FEATURES SECTION -->
+  <section class="features" id="servicios">
+    <div class="section-header">
+      <span class="section-badge">Lo Que Ofrecemos</span>
+      <h2 class="section-title">Servicios Profesionales</h2>
+      <p class="section-description">Desarrollo integral para artistas y modelos con formación de clase mundial</p>
+    </div>
+    
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-image">
+          <img src="AAAImages/Academia.jpg" alt="Academia de Modelaje">
+          <div class="feature-overlay"></div>
+        </div>
+        <div class="feature-content">
+          <div class="feature-icon">
+            <i class="fa-solid fa-graduation-cap"></i>
+          </div>
+          <h3>Academia</h3>
+          <p>Modelaje profesional, baile, maquillaje, fotografía, nutrición, actuación, casting y preparación completa para reinados.</p>
+          <a href="#" class="feature-link">Ver más <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+      
+      <div class="feature-card">
+        <div class="feature-image">
+          <img src="AAAImages/Agencia.jpg" alt="Agencia de Talentos">
+          <div class="feature-overlay"></div>
+        </div>
+        <div class="feature-content">
+          <div class="feature-icon">
+            <i class="fa-solid fa-star"></i>
+          </div>
+          <h3>Agencia</h3>
+          <p>Representación de modelos, promotores, bailarines, presentadores, reinas, actores, influencers y talentos diversos.</p>
+          <a href="project1.html" class="gallery-link">Ver más <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+      
+      <div class="feature-card">
+        <div class="feature-image">
+          <img src="AAAImages/TallerEmpresarial.jpg" alt="Taller Empresarial">
+          <div class="feature-overlay"></div>
+        </div>
+        <div class="feature-content">
+          <div class="feature-icon">
+            <i class="fa-solid fa-briefcase"></i>
+          </div>
+          <h3>Taller Empresarial</h3>
+          <p>Automaquillaje, imagen personal, glamour, desarrollo de habilidades profesionales y crecimiento escénico corporativo.</p>
+          <a href="#" class="feature-link">Ver más <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY SECTION -->
+   
+  <section class="gallery-section" id="galeria">
+    <div class="section-header">
+      <span class="section-badge">Nuestro Portfolio</span>
+      <h2 class="section-title">Talento en Acción</h2>
+      <p class="section-description">Descubre el trabajo de nuestros profesionales</p>
+    </div>
+    
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <img src="AAAImages/fashion.jpg" alt="Modelo Profesional">
+        <div class="gallery-overlay">
+          <div class="gallery-text">
+            <h3>Modelaje Fashion</h3>
+            <p>Alta costura y pasarela</p>
+          </div>
+        </div>
+      </div>
+      </a>
+      <div class="gallery-item">
+        <img src="AAAImages/sessionesfoto.jpg" alt="Sesión Fotográfica">
+        <div class="gallery-overlay">
+          <div class="gallery-text">
+            <h3>Sesiones Editoriales</h3>
+            <p>Fotografía profesional</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1502823403499-6ccfcf4fb453?w=600&q=80" alt="Maquillaje Profesional">
+        <div class="gallery-overlay">
+          <div class="gallery-text">
+            <h3>Maquillaje Artístico</h3>
+            <p>Belleza y transformación</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&q=80" alt="Pasarela">
+        <div class="gallery-overlay">
+          <div class="gallery-text">
+            <h3>Eventos de Moda</h3>
+            <p>Pasarelas y desfiles</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1485968579580-b6d095142e6e?w=600&q=80" alt="Producción">
+        <div class="gallery-overlay">
+          <div class="gallery-text">
+            <h3>Producciones</h3>
+            <p>Organización de eventos</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=600&q=80" alt="Estilismo">
+        <div class="gallery-overlay">
+          <div class="gallery-text">
+            <h3>BTL</h3>
+            <p>Protocolos y promociones empresariales</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS SECTION -->
+  <section class="stats-section" id="stats">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="stat-number" data-target="500">0</div>
+        <div class="stat-label">Estudiantes Graduados</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" data-target="150">0</div>
+        <div class="stat-label">Talentos Representados</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" data-target="15">0</div>
+        <div class="stat-label">Años de Experiencia</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" data-target="200">0</div>
+        <div class="stat-label">Eventos Realizados</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA SECTION -->
+  <section class="cta-section">
+    <div class="cta-content">
+      <h2>¿Listo para Comenzar Tu Carrera?</h2>
+      <p>Únete a la academia líder del Pacífico colombiano y descubre tu potencial artístico</p>
+      <a href="#contact" class="btn btn-large">Solicita Información</a>
+    </div>
+  </section>
+
+  <!-- MAP SECTION -->
+  <section class="map-section" id="contact">
+    <div class="map-header">
+      <h2>Visítanos</h2>
+      <p>Av. Simón Bolívar, Calle 6 #51‑29, Buenaventura, Valle del Cauca</p>
+    </div>
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3980.661736375118!2d-77.01669792639794!3d3.882494996091295!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zM8KwNTInNTcuMCJOIDc3wrAwMCc1MC44Ilc!5e0!3m2!1sen!2sus!4v1733184771561!5m2!1sen!2sus"
+      width="100%"
+      height="450"
+      allowfullscreen=""
+      loading="lazy"
+    ></iframe>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-column">
+        <svg class="footer-logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="50" r="45" fill="#D4AF37" opacity="0.2"/>
+          <text x="50" y="65" text-anchor="middle" font-family="Playfair Display" font-size="40" font-weight="bold" fill="#D4AF37">Á</text>
+        </svg>
+        <p class="footer-tagline">Formando talento, proyectando estrellas</p>
+        <div class="footer-social">
+          <a href="https://instagram.com/academiaambar" target="_blank" rel="noopener" aria-label="Instagram">
+            <i class="fa-brands fa-instagram"></i>
+          </a>
+          <a href="https://facebook.com/people/Academia-Artística-Ambar/100063587260434" target="_blank" rel="noopener" aria-label="Facebook">
+            <i class="fa-brands fa-facebook"></i>
+          </a>
+          <a href="https://api.whatsapp.com/send?phone=573162067308" target="_blank" rel="noopener" aria-label="WhatsApp">
+            <i class="fa-brands fa-whatsapp"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-column">
+        <h3>Enlaces Rápidos</h3>
+        <ul class="footer-links">
+          <li><a href="#hero">Inicio</a></li>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#galeria">Galería</a></li>
+          <li><a href="#stats">Nosotros</a></li>
+          <li><a href="#contact">Contacto</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h3>Contacto</h3>
+        <div class="footer-contact">
+          <p><i class="fa-solid fa-phone"></i> +57 316 206 7308</p>
+          <p><i class="fa-solid fa-clock"></i> 12:00 PM – 5:00 PM</p>
+          <p><i class="fa-solid fa-envelope"></i> academiaartisticaambar@gmail.com</p>
+        </div>
+      </div>
+
+      <div class="footer-column">
+        <h3>Ubicación</h3>
+        <p class="footer-address">
+          <i class="fa-solid fa-location-dot"></i>
+          <span>Av. Simón Bolívar, Calle 6 #51‑29<br />Buenaventura, Valle del Cauca</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2025 Academia Artística Ámbar. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <script>
+    // ============================================
+    // HERO SLIDESHOW
+    // ============================================
+    const slides = document.querySelectorAll('.hero-slide');
+    let currentSlide = 0;
+
+    function nextSlide() {
+      slides[currentSlide].classList.remove('active');
+      currentSlide = (currentSlide + 1) % slides.length;
+      slides[currentSlide].classList.add('active');
+    }
+
+    setInterval(nextSlide, 5000);
+
+    // ============================================
+    // SCROLL REVEAL ANIMATIONS
+    // ============================================
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          
+          if (entry.target.classList.contains('stat-item')) {
+            const counter = entry.target.querySelector('.stat-number');
+            if (counter && !counter.classList.contains('counted')) {
+              animateCounter(counter);
+              counter.classList.add('counted');
+            }
+          }
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.feature-card, .stat-item, .gallery-item').forEach(el => {
+      observer.observe(el);
+    });
+
+    // ============================================
+    // COUNTER ANIMATION
+    // ============================================
+    function animateCounter(element) {
+      const target = parseInt(element.getAttribute('data-target'));
+      const duration = 2000;
+      const increment = target / (duration / 16);
+      let current = 0;
+
+      const updateCounter = () => {
+        current += increment;
+        if (current < target) {
+          element.textContent = Math.floor(current) + '+';
+          requestAnimationFrame(updateCounter);
+        } else {
+          element.textContent = target + '+';
+        }
+      };
+
+      updateCounter();
+    }
+
+    // ============================================
+    // SMOOTH SCROLL
+    // ============================================
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href');
+        
+        if (targetId === '#') {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+        
+        const target = document.querySelector(targetId);
+        if (target) {
+          const navHeight = 155;
+          const targetPosition = target.offsetTop - navHeight;
+          
+          window.scrollTo({
+            top: targetPosition,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+
+    // ============================================
+    // ACTIVE NAVIGATION HIGHLIGHT
+    // ============================================
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.main-nav a');
+
+    function highlightNavigation() {
+      const scrollPosition = window.scrollY + 200;
+
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        const sectionHeight = section.offsetHeight;
+        const sectionId = section.getAttribute('id');
+
+        if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+          navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === `#${sectionId}`) {
+              link.classList.add('active');
+            }
+          });
+        }
+      });
+
+      if (window.scrollY < 300) {
+        navLinks.forEach(link => {
+          link.classList.remove('active');
+          if (link.getAttribute('href') === '#hero') {
+            link.classList.add('active');
+          }
+        });
+      }
+
+      const nav = document.querySelector('.nav');
+      if (window.scrollY > 100) {
+        nav.style.boxShadow = '0 8px 30px rgba(0, 0, 0, 0.5)';
+      } else {
+        nav.style.boxShadow = 'none';
+      }
+    }
+
+    window.addEventListener('scroll', highlightNavigation);
+    highlightNavigation();
+
+    // ============================================
+    // SCROLL INDICATOR
+    // ============================================
+    const scrollIndicator = document.querySelector('.scroll-indicator');
+    if (scrollIndicator) {
+      scrollIndicator.addEventListener('click', () => {
+        const featuresSection = document.querySelector('.features');
+        if (featuresSection) {
+          featuresSection.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 200) {
+          scrollIndicator.style.opacity = '0';
+        } else {
+          scrollIndicator.style.opacity = '1';
+        }
+      });
+    }
+
+    // ============================================
+    // PARALLAX EFFECT
+    // ============================================
+    window.addEventListener('scroll', () => {
+      const scrolled = window.pageYOffset;
+      const heroSlides = document.querySelectorAll('.hero-slide');
+      
+      if (scrolled < window.innerHeight) {
+        heroSlides.forEach(slide => {
+          slide.style.transform = `translateY(${scrolled * 0.5}px)`;
+        });
+      }
+    });
+
+    // ============================================
+    // PAGE LOAD
+    // ============================================
+    window.addEventListener('load', () => {
+      console.log('Academia Artística Ámbar - Luxury Edition Loaded ✨');
+    });
+  </script>
+</body>
+</html>

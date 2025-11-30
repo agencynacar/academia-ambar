@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Talento en Acción Gallery</title>
+    <style>
+        /* --- General Styles --- */
+        body { 
+            font-family: sans-serif; 
+            margin: 0; 
+            padding: 20px; 
+            background-color: #1a1a1a; 
+        }
+        .gallery-section { 
+            max-width: 1200px; 
+            margin: auto; 
+        }
+        .section-header { 
+            text-align: center; 
+            margin-bottom: 40px; 
+        }
+        .section-badge {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.1);
+            color: #D4AF37;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+        .section-title {
+            font-size: 3rem;
+            color: #D4AF37;
+            margin-bottom: 15px;
+        }
+        .section-description {
+            font-size: 1.1rem;
+            color: #ccc;
+        }
+        .gallery-grid { 
+            display: flex; 
+            justify-content: center; 
+            gap: 20px; 
+            flex-wrap: wrap;
+        }
+        .gallery-item { 
+            position: relative; 
+            cursor: pointer; 
+            overflow: hidden; 
+            border-radius: 15px; 
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3); 
+            width: 350px;
+            transition: all 0.3s ease;
+        }
+        .gallery-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.5);
+        }
+        .gallery-item img { 
+            width: 100%; 
+            height: 450px;
+            object-fit: cover;
+            display: block; 
+            transition: transform 0.3s ease; 
+        }
+        .gallery-item:hover img { 
+            transform: scale(1.1); 
+        }
+        .gallery-overlay { 
+            position: absolute; 
+            bottom: 0; 
+            background: linear-gradient(180deg, transparent 0%, rgba(212,175,55,0.95) 100%); 
+            color: white; 
+            width: 100%; 
+            padding: 20px; 
+        }
+        .gallery-text h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: white;
+        }
+        .gallery-text p {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: rgba(255,255,255,0.9);
+        }
+
+        /* --- Modal (Lightbox) Styles --- */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            padding-top: 50px;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.95);
+            overflow: auto;
+        }
+        .modal-content {
+            margin: auto;
+            display: block;
+            width: 90%;
+            max-width: 700px;
+            position: relative;
+        }
+        .modal-content img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+        .close {
+            position: absolute;
+            top: 15px;
+            right: 35px;
+            color: #D4AF37;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            z-index: 1001;
+        }
+        .close:hover, .close:focus {
+            color: #E5C158;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .mySlides {
+            display: none;
+        }
+        /* Next & previous buttons */
+        .prev, .next {
+            cursor: pointer;
+            position: absolute;
+            top: 50%;
+            width: auto;
+            padding: 16px;
+            margin-top: -22px;
+            color: #D4AF37;
+            font-weight: bold;
+            font-size: 30px;
+            transition: 0.6s ease;
+            border-radius: 0 3px 3px 0;
+            user-select: none;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+        .next { 
+            right: 0; 
+            border-radius: 3px 0 0 3px; 
+        }
+        .prev:hover, .next:hover { 
+            background-color: rgba(212, 175, 55, 0.8);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- GALLERY SECTION START -->
+    <section class="gallery-section" id="galeria">
+        <div class="section-header">
+          <span class="section-badge">Nuestro Portfolio</span>
+          <h2 class="section-title">Talento en Acción</h2>
+          <p class="section-description">Descubre el trabajo de nuestros profesionales</p>
+        </div>
+        
+        <div class="gallery-grid">
+          <!-- Modelo 1: Natalia V -->
+          <div class="gallery-item" onclick="openModal('fashionModal'); currentSlide(1, 'fashion')">
+            <img src="AAAImages/fashion_full.jpg" alt="Natalia V">
+            <div class="gallery-overlay">
+              <div class="gallery-text">
+                <h3>Natalia V</h3>
+                <p>Altura: 170cm<br>
+                    Pantalón: 8<br>
+                    Blusa: S<br>
+                    Calzado: 37-38</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Modelo 2: Shirley MC -->
+          <div class="gallery-item" onclick="openModal('fashion1Modal'); currentSlide(1, 'fashion1')">
+            <img src="AAAImages/pose2smc.jpg" alt="Shirley MC">
+            <div class="gallery-overlay">
+              <div class="gallery-text">
+                <h3>Shirley MC</h3>
+                <p>Altura: 170cm<br>
+                    Pantalón: 10<br>
+                    Blusa: M<br>
+                    Calzado: 37</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Modelo 3: Natalia -->
+          <div class="gallery-item" onclick="openModal('fashion2Modal'); currentSlide(1, 'fashion2')">
+            <img src="AAAImages/sessionesfoto.jpg" alt="Natalia">
+            <div class="gallery-overlay">
+              <div class="gallery-text">
+                <h3>Natalia</h3>
+                <p>Altura: 173cm<br>
+                    Pantalón: 10<br>
+                    Blusa: S<br>
+                    Calzado: 39</p>
+              </div>
+            </div>
+          </div>
+        </div>
+    </section>
+    <!-- GALLERY SECTION END -->
+
+
+    <!-- MODAL 1: Natalia V -->
+    <div id="fashionModal" class="modal">
+      <span class="close" onclick="closeModal('fashionModal')">&times;</span>
+      <div class="modal-content">
+        <div class="mySlides fashion">
+          <img src="AAAImages/fashion1_full.jpg" alt="Natalia V - Foto 1">
+        </div>
+        <div class="mySlides fashion">
+          <img src="AAAImages/fashion2_full.jpg" alt="Natalia V - Foto 2">
+        </div>
+        <div class="mySlides fashion">
+          <img src="AAAImages/fashion3_full.jpg" alt="Natalia V - Foto 3">
+        </div>
+        <a class="prev" onclick="plusSlides(-1, 'fashion')">&#10094;</a>
+        <a class="next" onclick="plusSlides(1, 'fashion')">&#10095;</a>
+      </div>
+    </div>
+
+    <!-- MODAL 2: Shirley MC -->
+    <div id="fashion1Modal" class="modal">
+      <span class="close" onclick="closeModal('fashion1Modal')">&times;</span>
+      <div class="modal-content">
+        <div class="mySlides fashion1">
+          <img src="AAAImages/SMC1.jpg" alt="Shirley MC - Foto 1">
+        </div>
+        <div class="mySlides fashion1">
+          <img src="AAAImages/SMC2.jpg" alt="Shirley MC - Foto 2">
+        </div>
+        <div class="mySlides fashion1">
+          <img src="AAAImages/SMC3.jpg" alt="Shirley MC - Foto 3">
+        </div>
+        <a class="prev" onclick="plusSlides(-1, 'fashion1')">&#10094;</a>
+        <a class="next" onclick="plusSlides(1, 'fashion1')">&#10095;</a>
+      </div>
+    </div>
+
+    <!-- MODAL 3: Natalia -->
+    <div id="fashion2Modal" class="modal">
+      <span class="close" onclick="closeModal('fashion2Modal')">&times;</span>
+      <div class="modal-content">
+        <div class="mySlides fashion2">
+          <img src="AAAImages/nat.jpg" alt="Natalia - Foto 1">
+        </div>
+        <div class="mySlides fashion2">
+          <img src="AAAImages/nat1.jpg" alt="Natalia - Foto 2">
+        </div>
+        <a class="prev" onclick="plusSlides(-1, 'fashion2')">&#10094;</a>
+        <a class="next" onclick="plusSlides(1, 'fashion2')">&#10095;</a>
+      </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // 🔴 CORREGIDO: Variable correctamente escrita
+        var slideIndices = {
+            'fashion': 1,
+            'fashion1': 1,
+            'fashion2': 1
+        };
+
+        // 🔴 FUNCIÓN ÚNICA PARA ABRIR MODALES
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = "block";
+            // Obtener el galleryId del modalId
+            var galleryId = modalId.replace('Modal', '');
+            showSlides(slideIndices[galleryId], galleryId);
+        }
+
+        // 🔴 FUNCIÓN ÚNICA PARA CERRAR MODALES
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = "none";
+        }
+
+        // 🔴 NAVEGACIÓN DE SLIDES
+        function plusSlides(n, galleryId) {
+            showSlides(slideIndices[galleryId] += n, galleryId);
+        }
+
+        // 🔴 MOSTRAR SLIDE ESPECÍFICO
+        function currentSlide(n, galleryId) {
+            showSlides(slideIndices[galleryId] = n, galleryId);
+        }
+
+        // 🔴 FUNCIÓN PRINCIPAL PARA MOSTRAR SLIDES
+        function showSlides(n, galleryId) {
+            var i;
+            var slides = document.getElementsByClassName("mySlides " + galleryId);
+
+            if (slides.length === 0) return;
+
+            // Ajustar índice si está fuera de rango
+            if (n > slides.length) {
+                slideIndices[galleryId] = 1;
+            }
+            if (n < 1) {
+                slideIndices[galleryId] = slides.length;
+            }
+
+            // Ocultar todos los slides
+            for (i = 0; i < slides.length; i++) {
+                slides[i].style.display = "none";
+            }
+
+            // Mostrar el slide actual
+            slides[slideIndices[galleryId] - 1].style.display = "block";
+        }
+
+        // 🔴 CERRAR MODAL AL HACER CLIC FUERA DE LA IMAGEN
+        window.onclick = function(event) {
+            if (event.target.className === 'modal') {
+                event.target.style.display = "none";
+            }
+        }
+    </script>
+
+</body>
+</html>
